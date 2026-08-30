@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Volt mark: a dumbbell rendered as a bold V, plates as rounded caps -->
+  <g stroke="#C9FF3D" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 46 54 L 100 146 L 154 54" />
+  </g>
+  <circle cx="46" cy="54" r="19" fill="#C9FF3D" />
+  <circle cx="154" cy="54" r="19" fill="#C9FF3D" />
+  <circle cx="100" cy="146" r="10" fill="#C9FF3D" />
+</svg>
