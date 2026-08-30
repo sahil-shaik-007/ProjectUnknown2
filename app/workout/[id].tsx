@@ -11,11 +11,24 @@ import { spacing } from '../../lib/theme';
 import { useVoltStore } from '../../lib/store';
 import { Button, Card, Divider, Input, Pill, T } from '../../components/ui';
 
-function Stepper({ value, onChange, step = 1, min = 0 }: { value: number; onChange: (v: number) => void; step?: number; min?: number }) {
+function Stepper({
+  value,
+  onChange,
+  step = 1,
+  min = 0,
+  label,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  step?: number;
+  min?: number;
+  label: string;
+}) {
   const { colors } = useTheme();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(2) }}>
       <Pressable
+        accessibilityLabel={`Decrease ${label}`}
         onPress={() => onChange(Math.max(min, +(value - step).toFixed(2)))}
         style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
       >
@@ -25,6 +38,7 @@ function Stepper({ value, onChange, step = 1, min = 0 }: { value: number; onChan
         {value}
       </T>
       <Pressable
+        accessibilityLabel={`Increase ${label}`}
         onPress={() => onChange(+(value + step).toFixed(2))}
         style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
       >
@@ -88,11 +102,11 @@ function ExerciseCard({ workoutId, exercise }: { workoutId: string; exercise: im
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <View>
             <T variant="label" style={{ marginBottom: 4 }}>Weight ({weightUnit})</T>
-            <Stepper value={weight} onChange={setWeight} step={2.5} min={0} />
+            <Stepper value={weight} onChange={setWeight} step={2.5} min={0} label="weight" />
           </View>
           <View>
             <T variant="label" style={{ marginBottom: 4 }}>Reps</T>
-            <Stepper value={reps} onChange={setReps} step={1} min={1} />
+            <Stepper value={reps} onChange={setReps} step={1} min={1} label="reps" />
           </View>
         </View>
 

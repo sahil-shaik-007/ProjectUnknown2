@@ -216,7 +216,13 @@ export const useVoltStore = create<VoltState>()(
   )
 );
 
-export type ExercisePoint = { date: string; maxWeight: number; volume: number; unit: WeightUnit };
+export type ExercisePoint = {
+  date: string;
+  startTime: string;
+  maxWeight: number;
+  volume: number;
+  unit: WeightUnit;
+};
 
 export function getExerciseHistory(workouts: Workout[], exerciseName: string): ExercisePoint[] {
   const points: ExercisePoint[] = [];
@@ -225,10 +231,10 @@ export function getExerciseHistory(workouts: Workout[], exerciseName: string): E
       if (e.exerciseName !== exerciseName || e.sets.length === 0) continue;
       const maxWeight = Math.max(...e.sets.map((s) => s.weight));
       const volume = e.sets.reduce((sum, s) => sum + s.weight * s.reps, 0);
-      points.push({ date: w.date, maxWeight, volume, unit: e.sets[0].unit });
+      points.push({ date: w.date, startTime: w.startTime, maxWeight, volume, unit: e.sets[0].unit });
     }
   }
-  return points.sort((a, b) => a.date.localeCompare(b.date));
+  return points.sort((a, b) => a.startTime.localeCompare(b.startTime));
 }
 
 export function distinctLoggedExercises(workouts: Workout[]): string[] {
